@@ -1,0 +1,22 @@
+# Python / backend
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.db
+.env
+qr_mesa_*.png
+
+# Flutter / frontend
+frontend/.dart_tool/
+frontend/build/
+frontend/.flutter-plugins*
+frontend/.packages
+frontend/pubspec.lock
+
+# Editores / sistema
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+frontend_tmp/
