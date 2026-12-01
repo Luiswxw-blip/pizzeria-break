@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'admin_api.dart';
+import 'ingresos_screen.dart';
 import 'models.dart' show peso;
 
 const _rojo = Color(0xFFC8102E);
@@ -230,6 +231,13 @@ class _KitchenScreenState extends State<KitchenScreen> {
           title: const Text('Cocina · Break',
               style: TextStyle(fontWeight: FontWeight.w800)),
           actions: [
+            IconButton(
+                tooltip: 'Ingresos',
+                onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                          builder: (_) => IngresosScreen(clave: widget.clave)),
+                    ),
+                icon: const Icon(Icons.bar_chart)),
             IconButton(
                 tooltip: 'Actualizar',
                 onPressed: _cargar,
