@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'admin_screen.dart';
 import 'menu_screen.dart';
 
 const rojo = Color(0xFFC8102E);
@@ -12,8 +13,11 @@ class BreakApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final params = Uri.base.queryParameters;
     // El QR de cada mesa abre: https://tu-dominio.com/?mesa=5
-    final mesa = int.tryParse(Uri.base.queryParameters['mesa'] ?? '');
+    final mesa = int.tryParse(params['mesa'] ?? '');
+    // El panel de cocina se abre con: https://tu-dominio.com/?admin=1
+    final esAdmin = params['admin'] == '1';
 
     return MaterialApp(
       title: 'Pizzería y Juguería Break',
@@ -54,7 +58,7 @@ class BreakApp extends StatelessWidget {
           ),
         ),
       ),
-      home: MenuScreen(mesa: mesa),
+      home: esAdmin ? const AdminLoginScreen() : MenuScreen(mesa: mesa),
     );
   }
 }
